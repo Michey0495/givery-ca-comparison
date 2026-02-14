@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社ギブリー 競合分析レポート 2026</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --text-sub: #555;
+    --bg: #fff;
+    --border: #ddd;
+    --accent: #2c5282;
+    --accent-light: #ebf0f7;
+    --green: #276749;
+    --green-bg: #f0fff4;
+    --red: #9b2c2c;
+    --red-bg: #fff5f5;
+    --orange: #975a16;
+    --orange-bg: #fffff0;
+    --blue-bg: #ebf8ff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", sans-serif;
+    color: var(--text);
+    background: #f7f8fa;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  /* ヘッダー */
+  .report-header {
+    background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+    color: #fff;
+    padding: 48px 40px;
+    border-radius: 8px;
+    margin-bottom: 32px;
+  }
+  .report-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .report-header .subtitle { font-size: 14px; opacity: 0.8; }
+  .report-header .date { font-size: 13px; opacity: 0.6; margin-top: 16px; }
+
+  /* セクション */
+  .section {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 24px 0 12px;
+  }
+  p { margin-bottom: 12px; color: var(--text-sub); }
+  p.lead { color: var(--text); font-size: 15px; }
+
+  /* 概要カード */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .overview-card {
+    background: var(--accent-light);
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .overview-card .label { font-size: 12px; color: var(--text-sub); margin-bottom: 4px; }
+  .overview-card .value { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .overview-card .note { font-size: 11px; color: var(--text-sub); margin-top: 4px; }
+
+  /* 事業領域バッジ */
+  .segment-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+  .badge-hr { background: #e9d8fd; color: #553c9a; }
+  .badge-mkt { background: #fefcbf; color: #975a16; }
+  .badge-ops { background: #c6f6d5; color: #276749; }
+
+  /* テーブル */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+  th {
+    background: #f7f8fa;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  td { color: var(--text-sub); }
+  tr:hover td { background: #fafbfc; }
+  .highlight-row td { background: var(--accent-light); font-weight: 600; color: var(--text); }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .swot-card { padding: 20px; border-radius: 6px; }
+  .swot-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .swot-card ul { padding-left: 18px; }
+  .swot-card li { font-size: 13px; margin-bottom: 6px; color: var(--text-sub); }
+  .swot-s { background: var(--green-bg); }
+  .swot-s h4 { color: var(--green); }
+  .swot-w { background: var(--red-bg); }
+  .swot-w h4 { color: var(--red); }
+  .swot-o { background: var(--blue-bg); }
+  .swot-o h4 { color: #2b6cb0; }
+  .swot-t { background: var(--orange-bg); }
+  .swot-t h4 { color: var(--orange); }
+
+  /* ポジショニングマップ */
+  .positioning-map {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 400px;
+    margin: 24px auto;
+    border-left: 2px solid var(--text);
+    border-bottom: 2px solid var(--text);
+  }
+  .axis-label-x {
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+  .axis-label-y {
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    font-size: 12px;
+    color: var(--text-sub);
+    white-space: nowrap;
+  }
+  .map-dot {
+    position: absolute;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  /* 脅威レベル */
+  .threat-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+  .threat-high { background: #e53e3e; }
+  .threat-mid { background: #dd6b20; }
+  .threat-low { background: #38a169; }
+
+  /* まとめボックス */
+  .summary-box {
+    background: linear-gradient(135deg, #ebf0f7 0%, #f0fff4 100%);
+    border-left: 4px solid var(--accent);
+    padding: 24px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+  }
+  .summary-box p { color: var(--text); margin-bottom: 8px; }
+
+  /* レスポンシブ */
+  @media (max-width: 768px) {
+    .swot-grid { grid-template-columns: 1fr; }
+    .report-header { padding: 32px 20px; }
+    .section { padding: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 8px; }
+  }
+
+  .footnote { font-size: 12px; color: #999; margin-top: 32px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="report-header">
+    <h1>株式会社ギブリー 競合分析レポート</h1>
+    <div class="subtitle">HR Tech / Marketing DX / Operation DX の3事業領域における競争環境</div>
+    <div class="date">作成日: 2026年2月14日</div>
+  </div>
+
+  <!-- 企業概要 -->
+  <div class="section">
+    <div class="section-title">企業概要</div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="label">設立</div>
+        <div class="value">2009年</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">従業員数</div>
+        <div class="value">581名</div>
+        <div class="note">2025年6月時点</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">売上成長率</div>
+        <div class="value">140〜150%</div>
+        <div class="note">年平均</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">DX支援実績</div>
+        <div class="value">4,000社+</div>
+      </div>
+      <div class="overview-card">
+        <div class="label">資本金</div>
+        <div class="value">5,000万円</div>
+      </div>
+    </div>
+
+    <p class="lead">
+      ギブリーは3つの事業部門で20以上のサービスを展開する。上場は未済だが、東証プライムまたはNASDAQへの時価総額1,000億円規模での上場を公言している。
+    </p>
+
+    <div style="margin-top: 16px;">
+      <span class="segment-badge badge-hr">HR Tech事業 - Track</span>
+      <span class="segment-badge badge-mkt">Marketing DX事業 - DECA</span>
+      <span class="segment-badge badge-ops">Operation DX事業 - MANA</span>
+    </div>
+  </div>
+
+  <!-- 事業領域1: HR Tech -->
+  <div class="section">
+    <div class="section-title">事業領域1: HR Tech - Track（エンジニア採用・育成）</div>
+
+    <p class="lead">
+      Trackはコーディングテスト導入社数累計No.1を獲得し、累計受験者数100万人を突破した。2025年11月にリブランディングを実施し、採用だけでなく育成・評価・配置を「スキル」で統合する方向へ舵を切った。日本eラーニング大賞2025の経済産業大臣賞も受賞済み。
+    </p>
+
+    <div class="section-subtitle">競合比較表</div>
+    <table>
+      <thead>
+        <tr>
+          <th>サービス</th>
+          <th>提供企業</th>
+          <th>主な特徴</th>
+          <th>価格帯</th>
+          <th>脅威度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td>Track Test</td>
+          <td>ギブリー</td>
+          <td>1,000問超。アルゴリズム+実装+AI。アクションログで不正検知。導入400社超</td>
+          <td>要問合せ</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>HackerRank</td>
+          <td>HackerRank (米)</td>
+          <td>40言語対応。グローバル数千社導入。カスタムテスト・リアルタイムコーディング</td>
+          <td>$165/月〜</td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+        </tr>
+        <tr>
+          <td>Codility</td>
+          <td>Codility (英)</td>
+          <td>Amazon・Intel等が採用。精度+パフォーマンスの二軸評価。英語UI</td>
+          <td>$1,200/年〜</td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+        </tr>
+        <tr>
+          <td>HireRoo</td>
+          <td>HireRoo</td>
+          <td>5次元評価。思考プロセス再生機能。コピペ・タブ切替検知</td>
+          <td>受験者単位課金</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+        <tr>
+          <td>TOPSIC</td>
+          <td>AtCoder</td>
+          <td>TOPSIC-PG（アルゴリズム）+ TOPSIC-SQL（DB）。入社後育成にも対応</td>
+          <td>38,000円/年〜</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+        <tr>
+          <td>TechFUL</td>
+          <td>TechFUL</td>
+          <td>18言語+SQL。採用ミスマッチ軽減に特化した客観スキル評価</td>
+          <td>要問合せ</td>
+          <td><span class="threat-indicator threat-low"></span>低</td>
+        </tr>
+        <tr>
+          <td>paiza</td>
+          <td>paiza</td>
+          <td>63万人登録。S/A/B/Cランク制。成果報酬型（採用決定時30%）</td>
+          <td>成果報酬</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-subtitle">競争上のポイント</div>
+    <p>
+      HackerRankとCodilityは日本市場での存在感を年々増している。ただし英語UIや海外サポート体制がネックとなり、国内エンタープライズ向けではTrackが依然として有利。Trackの差別化要因は単なるアルゴリズム試験にとどまらず、フロントエンド・バックエンド実装やAI領域まで問題をカバーしている点にある。
+    </p>
+    <p>
+      paizaは人材紹介モデルのため、直接競合というよりも補完的な存在。AtCoderのTOPSICは価格の安さが武器だが、出題範囲の広さではTrackに及ばない。
+    </p>
+  </div>
+
+  <!-- 事業領域2: Marketing DX -->
+  <div class="section">
+    <div class="section-title">事業領域2: Marketing DX - DECA（マーケティング支援）</div>
+
+    <p class="lead">
+      DECAは「自社データ × ChatGPT」を核とするマーケティングDX支援サービス群。DECA AI接客は2024年4月にリリースされ、チャットボット・メール返信・ナレッジ自動生成をカバーする。対応チャネルはWebサイト、LINE、Instagram。
+    </p>
+
+    <div class="section-subtitle">競合比較表</div>
+    <table>
+      <thead>
+        <tr>
+          <th>サービス</th>
+          <th>提供企業</th>
+          <th>カテゴリ</th>
+          <th>主な特徴</th>
+          <th>脅威度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td>DECA AI接客</td>
+          <td>ギブリー</td>
+          <td>AI CS/チャットボット</td>
+          <td>自社データ × 生成AI。FAQ自動生成。マルチチャネル対応</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>KARTE</td>
+          <td>プレイド</td>
+          <td>CX プラットフォーム</td>
+          <td>リアルタイム顧客分析。Web接客・プッシュ配信一元管理。上場企業</td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+        </tr>
+        <tr>
+          <td>SATORI</td>
+          <td>SATORI</td>
+          <td>MA ツール</td>
+          <td>匿名リードへのアプローチが可能。国内MA市場で上位</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+        <tr>
+          <td>Zeals</td>
+          <td>Zeals</td>
+          <td>チャットコマース</td>
+          <td>完全成果報酬型。導入コスト不要。ISMS/Pマーク取得</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+        <tr>
+          <td>チャネルトーク</td>
+          <td>Channel Corp.</td>
+          <td>CS/チャット</td>
+          <td>Web・LINE・Instagram一括管理。CRM連携。急成長中</td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+        </tr>
+        <tr>
+          <td>Intercom</td>
+          <td>Intercom (米)</td>
+          <td>CS プラットフォーム</td>
+          <td>AI搭載カスタマーサポート。グローバル25,000社導入</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-subtitle">競争上のポイント</div>
+    <p>
+      マーケティングDX領域は参入企業が多く、差別化が難しい市場。KARTEはCXプラットフォームとして確固たる地位を築いており、プレイドの上場によりブランド力も高い。チャネルトークは韓国発ながら日本市場で急成長中で、スタートアップから中堅企業まで幅広く浸透しつつある。
+    </p>
+    <p>
+      DECAの差別化要因は生成AIとの深い統合にある。ルールベースのチャットボットから脱却し、企業固有のデータに基づくAI応答を実現できる点は、2024年以降の市場トレンドと合致する。ただしKARTEも生成AI機能を急速に拡充しており、この優位性は長続きしない可能性がある。
+    </p>
+  </div>
+
+  <!-- 事業領域3: Operation DX -->
+  <div class="section">
+    <div class="section-title">事業領域3: Operation DX - MANA（AI業務改革）</div>
+
+    <p class="lead">
+      MANAは法人向け生成AI活用プラットフォーム。MANA Studio（2024年12月リリース）を中心に、AI Chat、AI Buddy（汎用型AIエージェント）、AI Training（研修）を展開。600社以上の導入実績を持つ。
+    </p>
+
+    <div class="section-subtitle">競合比較表</div>
+    <table>
+      <thead>
+        <tr>
+          <th>サービス</th>
+          <th>提供企業</th>
+          <th>主な特徴</th>
+          <th>対象</th>
+          <th>脅威度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight-row">
+          <td>MANA Studio</td>
+          <td>ギブリー</td>
+          <td>複数AIエージェント連携。業務アプリ連携。研修〜実運用まで一貫</td>
+          <td>日本のエンタープライズ</td>
+          <td>-</td>
+        </tr>
+        <tr>
+          <td>Microsoft Copilot</td>
+          <td>Microsoft</td>
+          <td>M365完全統合。Excel・PPT・Outlookで直接利用可能</td>
+          <td>M365導入企業</td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+        </tr>
+        <tr>
+          <td>ChatGPT Enterprise</td>
+          <td>OpenAI</td>
+          <td>無制限GPT-4。データ学習なし。SSO/SCIM対応</td>
+          <td>全業種</td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+        </tr>
+        <tr>
+          <td>Udemy Business</td>
+          <td>Udemy</td>
+          <td>27,000+コース。AI/DX含む幅広い研修。eラーニング形式</td>
+          <td>全業種</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+        <tr>
+          <td>スキルアップAI</td>
+          <td>スキルアップNeXt</td>
+          <td>AI/DX特化の人材育成。E資格対策。実践演習</td>
+          <td>DX推進部門</td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+        </tr>
+        <tr>
+          <td>DMM 生成AI CAMP</td>
+          <td>DMM</td>
+          <td>短期集中型DX研修。ブランド力と集客力</td>
+          <td>全業種</td>
+          <td><span class="threat-indicator threat-low"></span>低</td>
+        </tr>
+        <tr>
+          <td>Cynthialy AI Performer</td>
+          <td>Cynthialy</td>
+          <td>eラーニング+1Dayハンズオン。階層別プラン</td>
+          <td>全業種</td>
+          <td><span class="threat-indicator threat-low"></span>低</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-subtitle">競争上のポイント</div>
+    <p>
+      最大の脅威はMicrosoft CopilotとChatGPT Enterprise。この2つはプラットフォームそのものであり、MANAが「AIを使いやすくするレイヤー」として機能しなくなるリスクを孕む。M365の導入率が高い日本のエンタープライズにとって、Copilotは追加コストなしの選択肢になりかねない。
+    </p>
+    <p>
+      ただしMANAの勝ち筋は「日本語での手厚い導入支援」と「研修からツール運用まで一貫して面倒を見る」点にある。生成AIを入れただけでは組織に定着しない。定着させるには研修設計・ユースケース開発・効果測定のサイクルが要る。ここにギブリーの4,000社の知見が活きる。
+    </p>
+  </div>
+
+  <!-- SWOT分析 -->
+  <div class="section">
+    <div class="section-title">SWOT分析</div>
+
+    <div class="swot-grid">
+      <div class="swot-card swot-s">
+        <h4>Strengths（強み）</h4>
+        <ul>
+          <li>コーディングテスト国内No.1の実績（累計受験者100万人、導入400社超）</li>
+          <li>3事業部門にわたる多角的なDX支援ポートフォリオ</li>
+          <li>累計4,000社のDX支援実績から蓄積されたノウハウ</li>
+          <li>年140〜150%の売上成長率を継続</li>
+          <li>グローバルな開発チーム体制（ベトナム拠点含む）</li>
+          <li>研修 × ツール × コンサルの一貫支援が可能</li>
+        </ul>
+      </div>
+
+      <div class="swot-card swot-w">
+        <h4>Weaknesses（弱み）</h4>
+        <ul>
+          <li>未上場のため資金調達力・ブランド認知でプレイドやOpenAIに劣る</li>
+          <li>事業が多角化しすぎ、部門横断のコミュニケーション不足が指摘される</li>
+          <li>マーケティングDX領域では後発。KARTEやチャネルトークに比べ知名度が低い</li>
+          <li>価格体系が非公開のサービスが多く、導入ハードルを上げている</li>
+          <li>各事業のシナジーが外部から見えにくい</li>
+        </ul>
+      </div>
+
+      <div class="swot-card swot-o">
+        <h4>Opportunities（機会）</h4>
+        <ul>
+          <li>生成AI市場の急拡大。日本企業のAI導入意欲は過去最高水準</li>
+          <li>リスキリング助成金・DX税制による法人研修需要の増加</li>
+          <li>エンジニア不足の深刻化に伴うスキル評価ニーズの拡大</li>
+          <li>AIエージェント時代の到来でMANA Studioの市場が広がる</li>
+          <li>IPO実現により一段の成長資金獲得が見込まれる</li>
+        </ul>
+      </div>
+
+      <div class="swot-card swot-t">
+        <h4>Threats（脅威）</h4>
+        <ul>
+          <li>Microsoft Copilot / ChatGPT Enterpriseの直接競合化</li>
+          <li>HackerRank・Codilityの日本語対応強化</li>
+          <li>プレイド（KARTE）やチャネルトークのAI機能拡充</li>
+          <li>生成AIの低価格化で「導入支援」の価値が薄れるリスク</li>
+          <li>大手SIer（NTTデータ、富士通等）がDX研修市場に参入強化</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 事業領域別脅威マトリクス -->
+  <div class="section">
+    <div class="section-title">事業領域別 脅威マトリクス</div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>競合</th>
+          <th>対象領域</th>
+          <th>脅威度</th>
+          <th>理由</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Microsoft Copilot</td>
+          <td><span class="segment-badge badge-ops" style="margin:0">MANA</span></td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+          <td>M365との統合により、MANA Studioの存在意義を根本から揺るがす可能性がある</td>
+        </tr>
+        <tr>
+          <td>ChatGPT Enterprise</td>
+          <td><span class="segment-badge badge-ops" style="margin:0">MANA</span></td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+          <td>OpenAIブランドと技術力。企業の「本家を使いたい」心理は無視できない</td>
+        </tr>
+        <tr>
+          <td>HackerRank</td>
+          <td><span class="segment-badge badge-hr" style="margin:0">Track</span></td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+          <td>グローバル企業の日本法人が本社と統一ツールを求めるケースが増加</td>
+        </tr>
+        <tr>
+          <td>KARTE (プレイド)</td>
+          <td><span class="segment-badge badge-mkt" style="margin:0">DECA</span></td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+          <td>上場企業としてのブランド力とCX領域の圧倒的シェア</td>
+        </tr>
+        <tr>
+          <td>チャネルトーク</td>
+          <td><span class="segment-badge badge-mkt" style="margin:0">DECA</span></td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+          <td>日本市場で急成長中。SMB〜Mid市場でのシェア拡大が顕著</td>
+        </tr>
+        <tr>
+          <td>Codility</td>
+          <td><span class="segment-badge badge-hr" style="margin:0">Track</span></td>
+          <td><span class="threat-indicator threat-high"></span>高</td>
+          <td>Amazon・Intelの実績。英語UIが唯一の弱点だが、多言語化は時間の問題</td>
+        </tr>
+        <tr>
+          <td>paiza</td>
+          <td><span class="segment-badge badge-hr" style="margin:0">Track</span></td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+          <td>人材紹介モデルだが63万人のエンジニア基盤は侮れない</td>
+        </tr>
+        <tr>
+          <td>Udemy Business</td>
+          <td><span class="segment-badge badge-ops" style="margin:0">MANA</span></td>
+          <td><span class="threat-indicator threat-mid"></span>中</td>
+          <td>圧倒的なコンテンツ量。ただしカスタマイズ性ではMANAが勝る</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 総合評価 -->
+  <div class="section">
+    <div class="section-title">総合評価</div>
+
+    <div class="summary-box">
+      <p>
+        ギブリーの最大の武器は「HR Tech × Marketing DX × Operation DX」の3領域を横断できる点にある。エンジニアのスキル評価から始まり、組織全体のAI活用推進、顧客接点のAI化まで、一社で完結できるプレイヤーは国内に他にいない。
+      </p>
+      <p>
+        一方で、各領域単体で見ると専業プレイヤーに対する優位性は盤石とは言えない。Track事業はコーディングテストNo.1の地位を維持しているが、HackerRank・Codilityの日本語化が進めばシェアを削られる可能性がある。DECA事業はKARTE・チャネルトークとの正面衝突を避け、生成AI活用という切り口で差別化を図る戦略が妥当。MANA事業は最も市場成長が期待できる反面、MicrosoftとOpenAIという巨人の影が常につきまとう。
+      </p>
+      <p>
+        IPOが実現すれば資金力とブランド力が一段上がり、この3事業のシナジーを本格的に活かせるフェーズに入る。競合分析の結論として、ギブリーの勝ち筋は「個別のツール性能での勝負」ではなく「DX推進のワンストップパートナー」というポジションの確立にある。
+      </p>
+    </div>
+
+    <div class="section-subtitle">推奨ウォッチ項目</div>
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>観点</th>
+          <th>頻度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Microsoft Copilotの日本エンタープライズ導入率</td>
+          <td>MANA事業の市場縮小リスク</td>
+          <td>四半期</td>
+        </tr>
+        <tr>
+          <td>HackerRank / Codilityの日本語対応状況</td>
+          <td>Track事業のシェア防衛</td>
+          <td>半期</td>
+        </tr>
+        <tr>
+          <td>プレイド（KARTE）のAI機能ロードマップ</td>
+          <td>DECA事業の差別化維持</td>
+          <td>四半期</td>
+        </tr>
+        <tr>
+          <td>ギブリーのIPO動向</td>
+          <td>資金力・ブランドの転換点</td>
+          <td>随時</td>
+        </tr>
+        <tr>
+          <td>大手SIerのAI研修サービス拡充</td>
+          <td>MANA Training事業への影響</td>
+          <td>半期</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footnote">
+    本レポートは公開情報に基づく分析であり、正確性を保証するものではありません。<br>
+    出典: givery.co.jp, aspicjapan.org, prtimes.jp, aismiley.co.jp, openwork.jp, 各社公式サイト
+  </div>
+
+</div>
+
+</body>
+</html>

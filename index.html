@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競合分析レポート比較 | Agent Teams あり vs なし</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --navy: #0c1222;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --blue-600: #2563eb;
+    --blue-500: #3b82f6;
+    --blue-50: #eff6ff;
+    --emerald-600: #059669;
+    --emerald-50: #ecfdf5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Noto Sans JP', 'Inter', -apple-system, sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-700);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* --- ヘッダー --- */
+  .app-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0;
+    flex-shrink: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--blue-500);
+    padding: 3px 8px;
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .header-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+  }
+
+  .header-right {
+    font-size: 11px;
+    color: var(--slate-400);
+    text-align: right;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  /* --- タブバー --- */
+  .tab-bar {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 32px 0;
+    display: flex;
+    gap: 4px;
+  }
+
+  .tab-btn {
+    position: relative;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.2px;
+  }
+
+  .tab-btn .tab-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .tab-btn.tab-team {
+    background: transparent;
+    color: var(--slate-400);
+  }
+
+  .tab-btn.tab-team .tab-indicator {
+    background: var(--blue-500);
+    opacity: 0.4;
+  }
+
+  .tab-btn.tab-team.active {
+    background: var(--blue-600);
+    color: var(--white);
+  }
+
+  .tab-btn.tab-team.active .tab-indicator {
+    background: var(--white);
+    opacity: 1;
+  }
+
+  .tab-btn.tab-solo {
+    background: transparent;
+    color: var(--slate-400);
+  }
+
+  .tab-btn.tab-solo .tab-indicator {
+    background: var(--emerald-600);
+    opacity: 0.4;
+  }
+
+  .tab-btn.tab-solo.active {
+    background: var(--emerald-600);
+    color: var(--white);
+  }
+
+  .tab-btn.tab-solo.active .tab-indicator {
+    background: var(--white);
+    opacity: 1;
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--slate-200);
+  }
+
+  .tab-label-sub {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+
+  /* --- ステータスバー --- */
+  .status-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 8px 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    flex-shrink: 0;
+  }
+
+  .status-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--slate-500);
+    font-weight: 500;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-dot.blue { background: var(--blue-600); }
+  .status-dot.green { background: var(--emerald-600); }
+
+  .status-divider {
+    width: 1px;
+    height: 16px;
+    background: var(--slate-200);
+  }
+
+  .status-current {
+    font-weight: 600;
+    color: var(--slate-700);
+  }
+
+  #status-label-team,
+  #status-label-solo {
+    display: none;
+  }
+
+  #status-label-team.visible,
+  #status-label-solo.visible {
+    display: flex;
+  }
+
+  /* --- コンテンツ --- */
+  .content-area {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .content-area iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .content-area iframe.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* --- キーボードヒント --- */
+  .kbd-hint {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: rgba(12,18,34,0.85);
+    color: var(--slate-300);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 500;
+    z-index: 200;
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 0.5s 1.5s forwards;
+  }
+
+  .kbd-hint kbd {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-family: 'Inter', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* --- レスポンシブ --- */
+  @media (max-width: 768px) {
+    .header-top { padding: 16px 16px 0; flex-direction: column; gap: 8px; }
+    .header-right { text-align: left; }
+    .tab-bar { padding: 12px 16px 0; }
+    .tab-btn { padding: 8px 16px; font-size: 12px; }
+    .status-bar { padding: 8px 16px; gap: 12px; }
+    .kbd-hint { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ヘッダー -->
+<div class="app-header">
+  <div class="header-top">
+    <div class="header-left">
+      <div class="header-badge">Demo Comparison</div>
+      <h1 class="header-title">株式会社ギブリー 競合分析レポート比較</h1>
+    </div>
+    <div class="header-right">
+      Agent Teams 並行調査の有無による<br>成果物の品質比較
+    </div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab-btn tab-team active" onclick="switchTab('team')" id="btn-team">
+      <span class="tab-indicator"></span>
+      Agent Teams あり
+      <span class="tab-label-sub">4エージェント並行調査</span>
+    </button>
+    <button class="tab-btn tab-solo" onclick="switchTab('solo')" id="btn-solo">
+      <span class="tab-indicator"></span>
+      Agent Teams なし
+      <span class="tab-label-sub">単体エージェント調査</span>
+    </button>
+  </div>
+</div>
+
+<!-- ステータスバー -->
+<div class="status-bar">
+  <div class="status-item" id="status-label-team">
+    <span class="status-dot blue"></span>
+    <span class="status-current">Agent Teams あり</span>を表示中
+  </div>
+  <div class="status-item" id="status-label-solo">
+    <span class="status-dot green"></span>
+    <span class="status-current">Agent Teams なし</span>を表示中
+  </div>
+  <div class="status-divider"></div>
+  <div class="status-item">
+    調査対象: <span id="status-scope">31社（Track 9 / DECA 10 / 研修 12）</span>
+  </div>
+  <div class="status-divider"></div>
+  <div class="status-item">
+    2026年2月14日作成
+  </div>
+</div>
+
+<!-- コンテンツ -->
+<div class="content-area">
+  <iframe src="givery-ca_Team.html" id="frame-team" class="active" title="Agent Teams あり"></iframe>
+  <iframe src="givery_ca_solo.html" id="frame-solo" title="Agent Teams なし"></iframe>
+</div>
+
+<!-- キーボードヒント -->
+<div class="kbd-hint">
+  <kbd>1</kbd> Teams あり
+  <kbd>2</kbd> Teams なし
+  <kbd>Tab</kbd> 切り替え
+</div>
+
+<script>
+  const frameTeam = document.getElementById('frame-team')
+  const frameSolo = document.getElementById('frame-solo')
+  const btnTeam = document.getElementById('btn-team')
+  const btnSolo = document.getElementById('btn-solo')
+  const statusTeam = document.getElementById('status-label-team')
+  const statusSolo = document.getElementById('status-label-solo')
+  const statusScope = document.getElementById('status-scope')
+
+  let currentTab = 'team'
+
+  function switchTab(tab) {
+    if (tab === currentTab) return
+    currentTab = tab
+
+    // フレーム切り替え
+    frameTeam.classList.toggle('active', tab === 'team')
+    frameSolo.classList.toggle('active', tab === 'solo')
+
+    // ボタン切り替え
+    btnTeam.classList.toggle('active', tab === 'team')
+    btnSolo.classList.toggle('active', tab === 'solo')
+
+    // ステータスバー
+    statusTeam.classList.toggle('visible', tab === 'team')
+    statusSolo.classList.toggle('visible', tab === 'solo')
+
+    // 調査スコープ更新
+    if (tab === 'team') {
+      statusScope.textContent = '31社（Track 9 / DECA 10 / 研修 12）'
+    } else {
+      statusScope.textContent = '約20社（HR Tech / Marketing DX / Operation DX）'
+    }
+  }
+
+  // 初期状態
+  statusTeam.classList.add('visible')
+
+  // キーボードショートカット
+  document.addEventListener('keydown', function(e) {
+    // タブの入力フィールドでは無視
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return
+
+    if (e.key === '1') {
+      switchTab('team')
+    } else if (e.key === '2') {
+      switchTab('solo')
+    } else if (e.key === 'Tab' && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault()
+      switchTab(currentTab === 'team' ? 'solo' : 'team')
+    }
+  })
+</script>
+
+</body>
+</html>
